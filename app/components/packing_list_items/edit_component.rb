@@ -129,17 +129,7 @@ class PackingListItems::EditComponent < ApplicationComponent
                 end
 
                 form.select :category,
-                            [
-                              [ "Tools", "tools" ],
-                              [ "Clothes", "clothes" ],
-                              [ "Hygiene", "hygiene" ],
-                              [ "Electronics", "electronics" ],
-                              [ "Food", "food" ],
-                              [ "Documents", "documents" ],
-                              [ "Medicine", "medicine" ],
-                              [ "Entertainment", "entertainment" ],
-                              [ "Other", "other" ]
-                            ],
+                            PackingListItem.category_options,
                             { selected: @packing_list_item.category },
                             { class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm", required: true }
 
