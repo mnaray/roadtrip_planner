@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_16_092416) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_100001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -24,6 +24,28 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_16_092416) do
     t.datetime "updated_at", null: false
     t.boolean "optional", default: false, null: false
     t.index ["packing_list_id"], name: "index_packing_list_items_on_packing_list_id"
+  end
+
+  create_table "packing_list_template_items", force: :cascade do |t|
+    t.string "name", null: false
+    t.integer "quantity", default: 1, null: false
+    t.string "category", null: false
+    t.boolean "optional", default: false, null: false
+    t.bigint "packing_list_template_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["packing_list_template_id"], name: "index_packing_list_template_items_on_packing_list_template_id"
+  end
+
+  create_table "packing_list_templates", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "description"
+    t.string "visibility", default: "private", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_packing_list_templates_on_user_id"
+    t.index ["visibility"], name: "index_packing_list_templates_on_visibility"
   end
 
   create_table "packing_lists", force: :cascade do |t|
@@ -92,6 +114,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_16_092416) do
   end
 
   add_foreign_key "packing_list_items", "packing_lists"
+  add_foreign_key "packing_list_template_items", "packing_list_templates"
+  add_foreign_key "packing_list_templates", "users"
   add_foreign_key "packing_lists", "road_trips"
   add_foreign_key "packing_lists", "users"
   add_foreign_key "road_trip_participants", "road_trips"

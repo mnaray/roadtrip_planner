@@ -2,11 +2,15 @@
 
 # Component for rendering a visibility toggle (private/public) with descriptive labels
 class Shared::VisibilityToggleComponent < ApplicationComponent
-  def initialize(form:, field: :visibility, label: "Visibility", help_text: nil)
+  def initialize(form:, field: :visibility, label: "Visibility", help_text: nil,
+                 private_description: "Only you can see this packing list",
+                 public_description: "All trip participants can see this packing list")
     @form = form
     @field = field
     @label = label
     @help_text = help_text
+    @private_description = private_description
+    @public_description = public_description
   end
 
   def view_template
@@ -29,7 +33,7 @@ class Shared::VisibilityToggleComponent < ApplicationComponent
                 "Private"
               end
               p class: "text-gray-500" do
-                "Only you can see this packing list"
+                @private_description
               end
             end
           end
@@ -46,7 +50,7 @@ class Shared::VisibilityToggleComponent < ApplicationComponent
                 "Public"
               end
               p class: "text-gray-500" do
-                "All trip participants can see this packing list"
+                @public_description
               end
             end
           end

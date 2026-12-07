@@ -1,9 +1,10 @@
 class PackingLists::ShowComponent < ApplicationComponent
-  def initialize(road_trip:, packing_list:, packing_list_items:, current_user:)
+  def initialize(road_trip:, packing_list:, packing_list_items:, current_user:, templates: [])
     @road_trip = road_trip
     @packing_list = packing_list
     @packing_list_items = packing_list_items
     @current_user = current_user
+    @templates = templates
   end
 
   def view_template
@@ -98,6 +99,18 @@ class PackingLists::ShowComponent < ApplicationComponent
           end
 
           div class: "flex items-center space-x-3" do
+            button_to save_as_template_road_trip_packing_list_path(@road_trip, @packing_list),
+                      method: :post,
+                      class: "inline-flex items-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2",
+                      form: { class: "inline" } do
+              svg_icon path_d: "M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2",
+                       class: "w-4 h-4 mr-1.5",
+                       stroke_linecap: "round",
+                       stroke_linejoin: "round",
+                       stroke_width: "2"
+              span { "Save as Template" }
+            end
+
             if @packing_list.owned_by?(@current_user)
               link_to edit_road_trip_packing_list_path(@road_trip, @packing_list),
                       class: "inline-flex items-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" do
@@ -172,6 +185,8 @@ class PackingLists::ShowComponent < ApplicationComponent
           end
         end
 
+        render_apply_template_form if @packing_list.owned_by?(@current_user) && @templates.any?
+
         # Items grouped by category
         div class: "space-y-6" do
           if @packing_list_items.any?
@@ -209,6 +224,25 @@ class PackingLists::ShowComponent < ApplicationComponent
   end
 
   private
+
+  def render_apply_template_form
+    div class: "bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-8" do
+      form_with url: apply_template_road_trip_packing_list_path(@road_trip, @packing_list), method: :post, local: true,
+                class: "flex flex-col sm:flex-row sm:items-center gap-3" do |form|
+        form.label :template_id, "Add items from template", for: "apply_template_id", class: "text-sm font-medium text-gray-700"
+        form.select :template_id,
+                    @templates.map { |template| [ template.name, template.id ] },
+                    { prompt: "Select a template" },
+                    { id: "apply_template_id", required: true,
+                      class: "flex-1 px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" }
+        form.submit "Apply Template",
+                    class: "inline-flex items-center justify-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+      end
+      p class: "mt-2 text-xs text-gray-500" do
+        "Items already in this list (same name and category) are skipped."
+      end
+    end
+  end
 
   def render_category_section(category, items)
     div class: "bg-white rounded-lg shadow-sm border border-gray-200" do
