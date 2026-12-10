@@ -57,7 +57,7 @@ group :development, :test do
   gem "rspec-rails", "~> 8.1"
   gem "factory_bot_rails"
   gem "faker"
-  gem "webmock", "~> 3.42"
+  gem "webmock", "~> 4.4"
 end
 
 group :development do
