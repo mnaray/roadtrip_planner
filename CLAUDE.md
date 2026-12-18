@@ -146,6 +146,7 @@ The application uses OpenRouteService for guaranteed highway and toll avoidance 
 - Fuel economy calculator with real-time cost calculations (client-side JavaScript)
 - Route waypoints for route manipulation (interactive map-based waypoint setting, ordering, removal)
 - Motorway avoidance option for routes (checkbox in route creation forms affects route calculation)
+- Packing list templates (user-owned, private/public; create lists from a template, save a list as a template, apply a template to an existing list; copy logic in `PackingLists::FromTemplate` / `PackingListTemplates::FromList`; shared category enum in `PackingItemCategory` concern)
 
 ### 🚧 In Progress
 - None currently
@@ -170,9 +171,12 @@ app/
 │   ├── road_trips/       # Road trip components
 │   ├── routes/           # Route components (including waypoints)
 │   ├── packing_lists/    # Packing list components
-│   └── packing_list_items/ # Packing list item components
+│   ├── packing_list_items/ # Packing list item components
+│   ├── packing_list_templates/      # Packing list template components
+│   └── packing_list_template_items/ # Packing list template item components
 ├── controllers/          # Rails controllers (including waypoints)
 ├── models/              # ActiveRecord models
+├── services/            # Service objects (route calculation, GPX, template copying)
 └── javascript/          # Stimulus controllers
 
 spec/

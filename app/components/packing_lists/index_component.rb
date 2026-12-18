@@ -63,6 +63,16 @@ class PackingLists::IndexComponent < ApplicationComponent
               span { "Back to Trip" }
             end
 
+            link_to packing_list_templates_path,
+                    class: "inline-flex items-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" do
+              svg_icon path_d: "M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2",
+                       class: "w-4 h-4 mr-1.5",
+                       stroke_linecap: "round",
+                       stroke_linejoin: "round",
+                       stroke_width: "2"
+              span { "Templates" }
+            end
+
             link_to new_road_trip_packing_list_path(@road_trip),
                     class: "inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" do
               svg_icon path_d: "M12 4v16m8-8H4",

@@ -20,6 +20,10 @@ Rails.application.routes.draw do
   resources :road_trips do
     resources :routes, except: [ :index ], shallow: true
     resources :packing_lists do
+      member do
+        post :save_as_template
+        post :apply_template
+      end
       resources :packing_list_items do
         member do
           patch :toggle_packed
@@ -30,6 +34,11 @@ Rails.application.routes.draw do
     member do
       delete :leave
     end
+  end
+
+  # Reusable packing list templates
+  resources :packing_list_templates do
+    resources :packing_list_template_items, only: [ :new, :create, :edit, :update, :destroy ]
   end
 
   # Special route flow for confirmation and approval
